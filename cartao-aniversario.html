@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartão de Aniversário</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .step { display: none; }
+        .step.active { display: block; }
+        .btn { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Formulário de Cartão de Aniversário</h1>
+    <form id="birthdayCardForm">
+        <!-- Step 1: Password -->
+        <div class="step active" id="step1">
+            <label for="password">Senha:</label>
+            <input type="password" id="password" name="password" required>
+            <button type="button" class="btn" onclick="nextStep(1)">Próximo</button>
+        </div>
+        
+        <!-- Step 2: Favorite Character -->
+        <div class="step" id="step2">
+            <label for="favoriteCharacter">Personagem Favorito:</label>
+            <input type="text" id="favoriteCharacter" name="favoriteCharacter" required>
+            <button type="button" class="btn" onclick="nextStep(2)">Próximo</button>
+        </div>
+        
+        <!-- Step 3: Name -->
+        <div class="step" id="step3">
+            <label for="name">Nome:</label>
+            <input type="text" id="name" name="name" required>
+            <button type="button" class="btn" onclick="nextStep(3)">Próximo</button>
+        </div>
+        
+        <!-- Step 4: Favorite Brother -->
+        <div class="step" id="step4">
+            <label for="favoriteBrother">Irmão Favorito:</label>
+            <input type="text" id="favoriteBrother" name="favoriteBrother" required>
+            <button type="button" class="btn" onclick="nextStep(4)">Próximo</button>
+        </div>
+        
+        <!-- Step 5: Favorite Server -->
+        <div class="step" id="step5">
+            <label for="favoriteServer">Servidor Favorito:</label>
+            <input type="text" id="favoriteServer" name="favoriteServer" required>
+            <button type="button" class="btn" onclick="nextStep(5)">Próximo</button>
+        </div>
+        
+        <!-- Step 6: Favorite Song -->
+        <div class="step" id="step6">
+            <label for="favoriteSong">Música Favorita:</label>
+            <input type="text" id="favoriteSong" name="favoriteSong" required>
+            <button type="button" class="btn" onclick="nextStep(6)">Próximo</button>
+        </div>
+        
+        <!-- Step 7: Favorite Color -->
+        <div class="step" id="step7">
+            <label for="favoriteColor">Cor Favorita:</label>
+            <input type="text" id="favoriteColor" name="favoriteColor" required>
+            <button type="submit" class="btn">Enviar</button>
+        </div>
+    </form>
+    
+    <script>
+        function nextStep(currentStep) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep + 1}`).classList.add('active');
+        }
+    </script>
+</body>
+</html>
